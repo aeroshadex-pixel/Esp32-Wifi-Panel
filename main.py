@@ -3,11 +3,10 @@ import socket
 import network
 
 
-# --- Control Panel Settings ---
 AP_SSID = "ESP32-Control"
-AP_PASSWORD = ""          # Leave "" for open AP, or set >= 8 chars for WPA2
-PANEL_PASSWORD = "esp32"  # Password required on the web login page
-LOG_LIMIT = 80            # Max attempt lines kept in RAM
+AP_PASSWORD = ""
+PANEL_PASSWORD = "admin"
+LOG_LIMIT = 80
 
 
 def brute_force_passwords(characters, min_length, max_length):
@@ -208,8 +207,8 @@ pre{{background:#1c1917;color:#f5f5f4;padding:10px;border-radius:6px;max-height:
 {match_html}
 
 <form method="POST" action="/test_now">
-<label>Immediate Password Test (runs straight away)</label>
-<input type="text" name="test_password" value="{html_escape(state["test_password"])}" placeholder="Type exact password to test now" required>
+<label>Immediate Password Test</label>
+<input type="text" name="test_password" value="{html_escape(state["test_password"])}" placeholder="Password" required>
 <button class="testbtn" type="submit">Test Password Now</button>
 </form>
 
